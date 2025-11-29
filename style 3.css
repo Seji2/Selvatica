@@ -1,0 +1,450 @@
+/* === PALETA BASE === */
+:root {
+  --verde-oscuro: #114018;
+  --verde-claro: #07A607;
+  --verde-lima: #7DA624;
+  --amarillo: #EFC62C;
+  --naranja: #FD8C00;
+  --rojo: #F27457;
+  --madera: #765027;
+  --negro: #0C0C0B;
+  --blanco: #ffffff;
+}
+
+/* === RESETEO === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--negro);
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-lima), var(--amarillo));
+  background-attachment: fixed;
+}
+
+/* ===========================================================
+   HEADER — AJUSTADO A TU HTML ORIGINAL
+=========================================================== */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(17, 64, 24, 0.85);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO CORREGIDO */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 65px;
+  height: auto;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--amarillo);
+  text-shadow: 2px 2px 0 var(--verde-oscuro);
+  letter-spacing: 2px;
+}
+
+/* NAV */
+.navbar ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar .active {
+  color: var(--amarillo);
+}
+
+/* MODO RESPONSIVE MENÚ */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: var(--blanco);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar ul {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: rgba(17, 64, 24, 0.95);
+    flex-direction: column;
+    width: 200px;
+    padding: 1rem;
+    gap: 1rem;
+    display: none;
+  }
+  .navbar ul.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* =========================
+   HERO CON BANNER .PNG
+========================= */
+
+.hero {
+  height: 85vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Banner de fondo */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("img/baner.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* movimiento suave */
+  animation: moverFondo 18s ease-in-out infinite alternate;
+}
+
+/* efecto de sombra verde selvática */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 64, 24, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* CONTENIDO CENTRAL */
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  max-width: 750px;
+  padding: 20px;
+}
+
+.hero-content h2 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  text-shadow: 3px 3px var(--negro);
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  margin: 20px 0 30px;
+  line-height: 1.7;
+}
+
+/* BOTÓN MEJORADO */
+.btn-hero {
+  display: inline-block;
+  background: var(--naranja);
+  color: white;
+  padding: 15px 35px;
+  border-radius: 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.btn-hero:hover {
+  background: var(--rojo);
+  transform: scale(1.08);
+}
+
+/* animación del fondo */
+@keyframes moverFondo {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+/* ============================
+   SECCIÓN HISTORIA (MEJORADA)
+============================ */
+
+.historia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 8%;
+  border-radius: 25px;
+/* === HISTORIA: forzar imagen a la derecha y alineación superior === */
+.historia {
+  display: flex;
+  align-items: flex-start;        /* important: align by top */
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 6%;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #114018 0%, #4c8c17 45%, #9fc32e 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Texto: ocupa aprox 55% */
+.historia-texto {
+  flex: 0 1 55%;
+  max-width: 55%;
+  min-width: 280px;
+}
+
+/* Forzar título grande y con margen inferior */
+.historia-texto h2 {
+  font-size: 2.6rem;
+  margin-bottom: 18px;
+  color: var(--amarillo);
+  text-shadow: 2px 2px rgba(0,0,0,0.35);
+}
+
+/* Parrafos */
+.historia-texto p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  color: #f3f3f3;
+}
+
+/* Botón de la sección (no empuja la imagen) */
+.historia-btn {
+  display: inline-block;
+  margin-top: 6px;
+  background: linear-gradient(135deg, var(--verde-claro), var(--verde-lima));
+  color: var(--blanco);
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.historia-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(0,0,0,0.28);
+}
+
+/* Imagen: ocupa aprox 40% y se alinea a la derecha */
+.historia-imagen {
+  flex: 0 1 40%;
+  max-width: 40%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;   /* keep image top aligned */
+  z-index: 1;
+}
+
+/* Imagen responsiva, con borde y sombra */
+.historia-imagen img,
+.historia-foto img {
+  width: 100%;
+  height: auto;
+  max-width: 460px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+  display: block;
+  object-fit: cover;
+}
+
+/* ===== RESPONSIVE: en pantallas pequeñas apilar verticalmente ===== */
+@media (max-width: 900px) {
+  .historia {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 4%;
+    gap: 24px;
+  }
+
+  .historia-texto {
+    max-width: 100%;
+    flex: 1 1 100%;
+    text-align: left;
+  }
+
+  .historia-imagen {
+    max-width: 100%;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .historia-imagen img {
+    max-width: 360px;
+  }
+
+  .historia-texto h2 {
+    font-size: 2.2rem;
+  }
+}
+
+  /* Degradado selvático más limpio */
+  background: linear-gradient(
+    135deg,
+    #114018 0%,
+    #4c8c17 45%,
+    #9fc32e 100%
+  );
+
+  color: #fff;
+}
+
+/* CONTENEDOR DE TEXTO */
+.historia-texto {
+  flex: 1;
+  max-width: 550px;
+}
+
+.historia-texto h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--amarillo);
+  text-shadow: 3px 3px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.historia-texto p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  color: #f3f3f3;
+}
+
+
+
+/* IMAGEN */
+.historia-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.historia-img img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+  object-fit: cover;
+}
+
+/* ===========================================================
+   VIDEOS
+=========================================================== */
+.videos-selvatica {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.videos-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.videos-container iframe {
+  width: 450px;
+  height: 260px;
+  border-radius: 12px;
+  border: 3px solid var(--verde-oscuro);
+}
+
+/* ===========================================================
+   AUDIO
+=========================================================== */
+.audio-selvatica {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+audio {
+  width: 300px;
+}
+
+/* ===========================================================
+   BLOG
+=========================================================== */
+.blog-selvatica {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.blog-grid article {
+  background: var(--blanco);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.25);
+}
+/* Botón especial para la sección historia */
+.historia-btn {
+  margin-top: 15px;
+  background: linear-gradient(135deg, var(--verde-claro), var(--verde-lima));
+  color: var(--blanco);
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 14px;
+  display: inline-block;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.historia-btn:hover {
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+  transform: translateY(-4px);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.35);
+}
+
+
+/* ===========================================================
+   FOOTER
+=========================================================== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}

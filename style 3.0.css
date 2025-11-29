@@ -1,0 +1,331 @@
+/* === PALETA BASE === */
+:root {
+  --verde-oscuro: #114018;
+  --verde-lima: #7DA624;
+  --amarillo: #EFC62C;
+  --naranja: #FD8C00;
+  --negro: #0C0C0B;
+  --blanco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--negro);
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-lima), var(--amarillo));
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(17,64,24,0.85);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 65px;
+  height: auto;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--amarillo);
+  text-shadow: 2px 2px 0 var(--verde-oscuro);
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav .activo {
+  color: var(--amarillo);
+}
+
+/* SECCIÓN CONTACTO */
+.contacto {
+  padding: 4rem 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.titulo-selva {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--amarillo);
+  text-shadow: 2px 2px rgba(0,0,0,0.4);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.intro-contacto {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  max-width: 700px;
+}
+
+/* FORMULARIO + INFO */
+.contacto-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.contacto-formulario,
+.contacto-info {
+  flex: 1 1 350px;
+  max-width: 500px;
+  background: rgba(17,64,24,0.75);
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contacto-formulario:hover,
+.contacto-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+/* Campos formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.campo label {
+  color: var(--amarillo);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255,255,255,0.85);
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 8px var(--verde-lima);
+}
+
+textarea {
+  resize: none;
+}
+
+.btn-selva {
+  background: var(--naranja);
+  color: var(--negro);
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.btn-selva:hover {
+  background: var(--amarillo);
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* INFO BOX */
+.info-box {
+  background: rgba(17,64,24,0.75);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: 0.3s;
+  margin-bottom: 1rem;
+}
+
+.info-box h3 {
+  color: var(--amarillo);
+  margin-bottom: 0.5rem;
+}
+
+.info-box p {
+  color: #f3f3f3;
+}
+
+.redes {
+  display: flex;
+  gap: 1rem;
+}
+
+.icono-red {
+  width: 45px;
+  height: 45px;
+  transition: 0.3s;
+}
+
+.icono-red:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px var(--verde-lima));
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 260px;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* HOJAS SUAVES */
+.hojas {
+  position: absolute;
+  inset: 0;
+  background-image: url("img/hojas-sombra.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  opacity: 0.08;
+  z-index: 0;
+}
+
+/* ICONOS FLOTANTES - DINÁMICOS */
+.fondo-icono {
+  position: absolute;
+  opacity: 0.6;
+  pointer-events: none;
+  animation: flotar linear infinite;
+}
+
+/* Generamos animaciones aleatorias con delay y tamaño distinto */
+.fondo-icono:nth-child(2) { animation-duration: 8s; left:10%; top:20%; width:40px; }
+.fondo-icono:nth-child(3) { animation-duration: 12s; left:30%; top:40%; width:60px; }
+.fondo-icono:nth-child(4) { animation-duration: 10s; left:60%; top:25%; width:50px; }
+.fondo-icono:nth-child(5) { animation-duration: 15s; left:80%; top:50%; width:70px; }
+.fondo-icono:nth-child(6) { animation-duration: 9s; left:50%; top:10%; width:45px; }
+
+@keyframes flotar {
+  0%   { transform: translateY(0) rotate(0deg); opacity:0.6; }
+  25%  { transform: translateY(-20px) rotate(10deg) scale(1.05); opacity:0.8; }
+  50%  { transform: translateY(0px) rotate(0deg) scale(1); opacity:0.6; }
+  75%  { transform: translateY(20px) rotate(-10deg) scale(1.05); opacity:0.8; }
+  100% { transform: translateY(0) rotate(0deg); opacity:0.6; }
+}
+ 
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .contacto-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contacto-formulario,
+  .contacto-info {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
+.firma-selvatica {
+  margin-top: 10px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.firma-selvatica img {
+  width: 140px;
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.3));
+}
+/* Recuadro elegante sin alterar las columnas */
+.firma-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #ffffff2a;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Logo tamaño EXACTO */
+.firma-logo {
+  width: 150px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* Texto */
+.firma-box p {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+/* Icono Facebook */
+.firma-face img {
+  width: 28px;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.firma-face img:hover {
+  transform: scale(1.15);
+}
+
+/* Firma manuscrita (segunda caja) */
+.firma-firma-img img {
+  width: 180px;
+  display: block;
+  margin: 0 auto;
+}

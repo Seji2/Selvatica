@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzería Selvática 🍕🌿</title>
+  <link rel="icon" type="image/png" href="img/pizza.png">
+  <link rel="stylesheet" href="style 2.0.css">
+</head>
+
+<body>
+  
+<div class="hojas">
+  <img src="img/hoja1.png" class="hoja">
+  <img src="img/hoja2.png" class="hoja">
+  <img src="img/hoja3.png" class="hoja">
+  <img src="img/hoja4.png" class="hoja">
+  <img src="img/hoja5.png" class="hoja">
+  <img src="img/hoja6.png" class="hoja">
+</div>
+
+  <!-- ✨ Hojas animadas de fondo oscuro -->
+  <div class="fondo-selva"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo de Pizzería Selvática" class="logo-img">
+      <h1>Selvática</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mision vision y valores.html">Contenido corporativo</a></li>
+        <li><a href="pedidos.html" class="activo">Pedidos</a></li>
+        <li><a href="opiniones salvajes.html">Opiniones salvajes</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <section class="pedido-selvatica" id="pedido">
+
+    
+
+    <h2>🍕 Arma Tu Pizza Selvática </h2>
+    <p>Explora la selva nocturna y elige ingredientes que brillan bajo la luz tropical.</p>
+
+    <form class="form-pedido-selva">
+
+      <div class="campo">
+        <label for="tamano">🍃 Tamaño</label>
+        <select id="tamano" required>
+          <option value="">Selecciona tu tamaño</option>
+          <option value="chica">Pequeña</option>
+          <option value="mediana">Mediana</option>
+          <option value="grande">Grande</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="masa">🌾 Tipo de masa</label>
+        <select id="masa" required>
+          <option value="">Selecciona tu masa</option>
+          <option value="delgada">Delgada</option>
+          <option value="tradicional">Tradicional</option>
+          <option value="gruesa">Gruesa</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="salsa">🌶️ Salsa</label>
+        <select id="salsa" required>
+          <option value="">Selecciona tu salsa</option>
+          <option value="tomate">Tomate</option>
+          <option value="bbq">BBQ</option>
+          <option value="blanca">Blanca</option>
+          <option value="pesto">Pesto</option>
+        </select>
+      </div>
+
+      <!-- INGREDIENTES -->
+      <div class="campo ingredientes-selva">
+        <label>🍄 Ingredientes tropicales</label>
+
+        <div class="ingredientes-grid">
+          <label><input type="checkbox" value="queso">🧀 Queso</label>
+          <label><input type="checkbox" value="pina">🍍 Piña</label>
+          <label><input type="checkbox" value="pollo">🍗 Pollo</label>
+          <label><input type="checkbox" value="pimientos">🌶️ Pimientos</label>
+          <label><input type="checkbox" value="boneles">🍖 Boneles</label>
+          <label><input type="checkbox" value="jamon">🥩 Jamón</label>
+          <label><input type="checkbox" value="champinones">🍄 Champiñones</label>
+          <label><input type="checkbox" value="cebolla">🧅 Cebolla</label>
+        </div>
+
+        <div class="imagen-ingrediente" id="imagenIngrediente"></div>
+      </div>
+
+      <div class="campo">
+        <label for="bebida">🥤 Bebida</label>
+        <select id="bebida">
+          <option value="">Selecciona tu bebida</option>
+          <option value="agua">Agua</option>
+          <option value="jugo">Jugo</option>
+          <option value="refresco">Refresco</option>
+          <option value="cerveza">Cerveza</option>
+        </select>
+      </div>
+
+      <!-- DATOS -->
+      <div class="campo doble">
+        <div>
+          <label for="nombre">🪶 Nombre</label>
+          <input type="text" id="nombre" required>
+        </div>
+
+        <div>
+          <label for="telefono">📞 Teléfono</label>
+          <input type="tel" id="telefono" required>
+        </div>
+      </div>
+
+      <button class="btn-selva vibrar" type="submit">🍕 ¡Enviar pedido!</button>
+
+    </form>
+
+  </section>
+
+  <footer>
+    <p>© 2025 Pizzería Selvática 🌿</p>
+  </footer>
+
+  <!-- SCRIPT DE INGREDIENTES (SIN CAMBIOS) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const ingredientes = document.querySelectorAll('.ingredientes-grid input[type="checkbox"]');
+      const contenedorImg = document.getElementById('imagenIngrediente');
+
+      const imagenes = {
+        queso: 'img/ingredientes/queso.png',
+        pina: 'img/ingredientes/pina.png',
+        pollo: 'img/ingredientes/pollo.png',
+        pimientos: 'img/ingredientes/pimientos.png',
+        boneles: 'img/ingredientes/boneles.png',
+        jamon: 'img/ingredientes/jamon.png',
+        champinones: 'img/ingredientes/champinones.png',
+        cebolla: 'img/ingredientes/cebolla.png'
+      };
+
+      ingredientes.forEach(ing => {
+        ing.addEventListener('change', () => {
+          contenedorImg.innerHTML = '';
+          const seleccionados = Array.from(ingredientes).filter(i => i.checked);
+          seleccionados.forEach(sel => {
+            let key = sel.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            const img = document.createElement('img');
+            img.src = imagenes[key];
+            img.classList.add('img-ingrediente');
+            contenedorImg.appendChild(img);
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

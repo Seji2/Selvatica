@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Inicio | Pizzería Selvática 🍕🌿</title>
+
+  <link rel="icon" type="image/png" href="img/pizza.png" />
+  <link rel="stylesheet" href="style 3.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+        <img src="img/logo.png" alt="Logo de Pizzería Selvática" class="logo-img" />
+        <h1 class="logo-text">Selvática</h1>
+    </div>
+
+    
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="mision vision y valores.html">Contenido corporativo</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="opiniones salvajes.html">Opiniones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO con banner mejorado -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content anim-up">
+    <h2 class="titulo-hero">¡Sabor Salvaje en Cada Rebanada! 🌴</h2>
+
+    <p>
+      Explora el espíritu tropical en cada bocado: ingredientes frescos,
+      combinaciones exóticas y el auténtico sabor artesanal.
+    </p>
+
+    <a href="pedidos.html" class="btn-hero">🍕 Haz tu pedido ahora</a>
+  </div>
+</section>
+
+  <!-- HISTORIA -->
+<section class="historia">
+  
+  <!-- Texto -->
+  <div class="historia-texto">
+    <h2>🍕🌿 Nuestra Historia</h2>
+
+    <p>
+      En <strong>Selvática</strong> fusionamos la magia de la naturaleza con el arte
+      de la pizza artesanal. Cada creación está inspirada en los aromas,
+      colores y sonidos de la selva tropical.
+    </p>
+
+    <p>
+      Queremos que cada bocado te transporte a una experiencia sensorial
+      única, fresca y vibrante.
+    </p>
+
+    <a href="mision vision y valores.html" class="btn-selva historia-btn vibrar">
+      🌺 Descubre nuestra esencia
+    </a>
+  </div>
+
+  <!-- Imagen -->
+  <div class="historia-img">
+    <img src="img/masa-de-pizza.jpg" alt="Nuestra masa artesanal">
+  </div>
+
+</section>
+
+  <!-- VIDEOS -->
+<section class="videos-selvatica reveal">
+  <h2>🎬 Vive la Experiencia Selvática</h2>
+
+  <div class="videos-container">
+
+    <!-- Video 1 -->
+    <video controls width="560" height="315">
+      <source src="video/SELVATICA 1.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de video.
+    </video>
+
+    <!-- Video 2 -->
+    <video controls width="560" height="315">
+      <source src="video/SELVATICA 2.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de video.
+    </video>
+
+  </div>
+</section>
+
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section class="audio-selvatica reveal">
+    <h3>🎵 Escucha nuestro jingle tropical</h3>
+    <audio controls>
+      <source src="audio/jingle.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <!-- BLOG -->
+  <section class="blog-selvatica reveal">
+    <h2>🌿 Historias del Sabor</h2>
+    <div class="blog-grid">
+      <article>
+        <h3>🍕 Ingredientes que cuentan historias</h3>
+        <p>Seleccionamos cada ingrediente con amor y respeto por la naturaleza, creando sabores únicos y memorables.</p>
+      </article>
+      <article>
+        <h3>🔥 Cómo logramos la masa perfecta</h3>
+        <p>Elaborada a mano con técnicas tradicionales y un toque tropical que la hace crujiente y ligera.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-contenido">
+      <p>© 2025 <strong>Pizzería Selvática</strong> — Todos los derechos reservados 🌿</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT PARA EFECTO REVEAL -->
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    window.addEventListener("scroll", () => {
+      for (let r of reveals) {
+        let top = r.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) r.classList.add("active");
+      }
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+  </script>
+
+</body>
+</html>

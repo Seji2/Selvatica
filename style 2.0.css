@@ -1,0 +1,199 @@
+/* 🌙 SELVA NOCTURNA + HOJAS ANIMADAS */
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b1a12;
+  font-family: "Poppins", sans-serif;
+  color: #e8ffe3;
+  overflow-x: hidden;
+}
+
+/* ✨ Fondo animado */
+.fondo-selva {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url('img/hojas-selva.png');
+  background-size: 800px;
+  background-repeat: repeat;
+  opacity: 0.08;
+  animation: moverHojas 25s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moverHojas {
+  from { background-position: 0 0; }
+  to { background-position: 0 800px; }
+}
+
+/* HEADER */
+header {
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.4);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 55px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #b8ffb8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.activo {
+  color: #fff;
+  text-shadow: 0 0 8px #4aff4a;
+}
+
+/* SECCIÓN */
+.pedido-selvatica {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 30px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 0 25px #0f5129;
+}
+
+/* CAMPOS */
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: #13261c;
+  color: #e8ffe3;
+  box-shadow: inset 0 0 10px #0d3f25;
+}
+
+select:hover, input:hover {
+  background: #193927;
+}
+
+/* GRID INGREDIENTES */
+.ingredientes-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ingredientes-grid label {
+  background: #13261c;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid #214d34;
+}
+
+/* IMÁGENES DE INGREDIENTES */
+.imagen-ingrediente img {
+  width: 120px;
+  margin: 5px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #1aff6a;
+}
+
+/* BOTÓN */
+.btn-selva {
+  width: 100%;
+  background: linear-gradient(45deg, #1a8f3f, #56e378);
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  font-size: 18px;
+  color: #042106;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 18px #1aff6a;
+  transition: 0.2s;
+}
+
+.btn-selva:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #4aff4a;
+}
+
+.vibrar:hover {
+  animation: vibrar 0.15s infinite;
+}
+
+@keyframes vibrar {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+/* 🍃 HOJAS FLOTANTES (6 VARIANTES) */
+.hojas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.hoja {
+  position: absolute;
+  width: 60px;
+  opacity: 0.15;
+  animation: flotar 12s linear infinite;
+  filter: drop-shadow(0 0 6px #00ff9d44);
+}
+
+/* Múltiples direcciones y tamaños */
+.hoja:nth-child(1) { left: 10%; animation-duration: 16s; width: 55px; }
+.hoja:nth-child(2) { left: 25%; animation-duration: 20s; width: 70px; }
+.hoja:nth-child(3) { left: 40%; animation-duration: 14s; width: 50px; }
+.hoja:nth-child(4) { left: 60%; animation-duration: 18s; width: 65px; }
+.hoja:nth-child(5) { left: 75%; animation-duration: 22s; width: 58px; }
+.hoja:nth-child(6) { left: 90%; animation-duration: 17s; width: 62px; }
+
+@keyframes flotar {
+  0% {
+    transform: translateY(-150px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+}

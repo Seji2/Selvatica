@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opiniones Salvajes | Pizzería Selvática</title>
+  <link rel="stylesheet" href="style 2.1.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+      <img src="img/logo.png" alt="Logo Selvática" class="logo-img">
+      <h1 class="logo-text">Selvática</h1>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mision vision y valores.html">Contenido corporativo</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="opiniones salvajes.html" class="activo">Opiniones salvajes</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- SECCIÓN DE OPINIONES -->
+  <section class="opiniones">
+    <h2>🌿🦜 Opiniones Salvajes</h2>
+    <p class="intro">
+      Esto es lo que nuestros clientes opinan después de adentrarse en la experiencia selvática.  
+      ¡Sus rugidos hablan por nosotros!
+    </p>
+
+    <!-- CARRUSEL -->
+    <div class="carrusel">
+      <button class="carrusel-btn prev" onclick="moverCarrusel(-1)">❮</button>
+
+      <div class="carrusel-container" id="carruselContainer">
+        <div class="opinion">
+          <p>"La pizza de pepperoni es un viaje mágico a la selva tropical. Deliciosa y única."</p>
+          <h4>- Cliente Salvaje 🐾</h4>
+        </div>
+
+        <div class="opinion">
+          <p>"El ambiente, los sabores, la estética... nunca había probado algo igual."</p>
+          <h4>- Trotamundos 🍃</h4>
+        </div>
+
+        <div class="opinion">
+          <p>"La mejor pizzería temática que he visitado. ¡Vibras verdes y sabor increíble!"</p>
+          <h4>- Exploradora Selvática 🌺</h4>
+        </div>
+      </div>
+
+      <button class="carrusel-btn next" onclick="moverCarrusel(1)">❯</button>
+    </div>
+  </section>
+
+
+
+  <!-- PRODUCTO ESTRELLA -->
+  <section class="producto-estrella">
+    <img src="img/banner del buen fin.png" alt="Pizza Pepperoni Selvática">
+
+    <div class="producto-info">
+      <h2>🔥 La Rony salvaje</h2>
+      <p>
+        Nuestro producto estrella.  
+        Masa artesanal, pepperoni crujiente, queso derretido y un toque de la naturaleza que solo Selvática puede ofrecer.  
+        ¡La favorita de toda la tribu!
+      </p>
+
+      <a href="pedidos.html" class="btn-estrella">¡Ordena ahora!</a>
+    </div>
+  </section>
+
+
+
+  <!-- INTERACCIÓN -->
+  <section class="interaccion-selvatica">
+    <h2>🌱 ¿Quieres unirte a la tribu selvática?</h2>
+    <p>Recibe promociones, contenido exclusivo y secretos de la selva pizza.</p>
+
+    <a href="https://forms.gle/ZLoWC4fBCNKBVwaP9" target="_blank" class="btn-selva vibrar">
+  🌿 Quiero dar mi opinión
+</a>
+
+
+    <div class="suscripcion">
+      <input type="email" placeholder="Ingresa tu correo">
+      <button class="btn-selva">Suscribirme</button>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 <strong>Pizzería Selvática</strong> — Todos los derechos reservados 🌿
+  </footer>
+
+
+  <!-- SCRIPT DEL CARRUSEL -->
+  <script>
+    let indice = 0;
+
+    function moverCarrusel(direccion) {
+      const contenedor = document.getElementById("carruselContainer");
+      const total = contenedor.children.length;
+
+      indice = (indice + direccion + total) % total;
+
+      contenedor.style.transform = `translateX(-${indice * 100}%)`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+/* === PALETA BASE === */
+:root {
+  --verde-oscuro: #114018;
+  --verde-claro: #07A607;
+  --verde-lima: #7DA624;
+  --amarillo: #EFC62C;
+  --naranja: #FD8C00;
+  --rojo: #F27457;
+  --madera: #765027;
+  --negro: #0C0C0B;
+  --blanco: #ffffff;
+}
+
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-lima), var(--amarillo));
+  background-attachment: fixed;
+  color: var(--blanco);
+}
+
+/* ===========================================================
+   HEADER (idéntico al estilo selvático principal)
+=========================================================== */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(17, 64, 24, 0.85);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 65px;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--amarillo);
+  text-shadow: 2px 2px 0 var(--verde-oscuro);
+}
+
+.navbar ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: 600;
+  transition: .3s;
+}
+
+.navbar a:hover,
+.navbar .activo {
+  color: var(--amarillo);
+}
+
+/* ===========================================================
+   SECCIÓN: OPINIONES SALVAJES
+=========================================================== */
+.opiniones {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.opiniones h2 {
+  font-size: 3rem;
+  color: var(--amarillo);
+  margin-bottom: 10px;
+  text-shadow: 3px 3px var(--negro);
+}
+
+.opiniones .intro {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #f3f3f3;
+}
+
+/* === Carrusel === */
+.carrusel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+.carrusel-container {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.opinion {
+  min-width: 100%;
+  background: rgba(0,0,0,0.2);
+  border: 2px solid var(--verde-claro);
+  border-radius: 20px;
+  padding: 40px 30px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.opinion p {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.opinion h4 {
+  font-size: 1.2rem;
+  color: var(--amarillo);
+}
+
+/* Botones del carrusel */
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--naranja);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.35);
+}
+
+.carrusel-btn:hover {
+  background: var(--rojo);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* ===========================================================
+   SECCIÓN EXTRA: PRODUCTO ESTRELLA – PIZZA PEPPERONI
+=========================================================== */
+.producto-estrella {
+  margin: 70px auto;
+  padding: 60px 8%;
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-lima));
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+.producto-estrella img {
+  width: 40%;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.producto-info {
+  flex: 1;
+}
+
+.producto-info h2 {
+  font-size: 2.7rem;
+  color: var(--amarillo);
+  margin-bottom: 15px;
+  text-shadow: 2px 2px var(--negro);
+}
+
+.producto-info p {
+  font-size: 1.15rem;
+  color: #f4f4f4;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.btn-estrella {
+  padding: 14px 32px;
+  background: var(--naranja);
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.btn-estrella:hover {
+  background: var(--rojo);
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE producto estrella */
+@media(max-width: 900px){
+  .producto-estrella {
+    flex-direction: column;
+    text-align: center;
+  }
+  .producto-estrella img {
+    width: 90%;
+  }
+}
+
+/* ===========================================================
+   SECCIÓN DE INTERACCIÓN
+=========================================================== */
+.interaccion-selvatica {
+  text-align: center;
+  padding: 70px 8%;
+}
+
+.interaccion-selvatica h2 {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+  color: var(--amarillo);
+  text-shadow: 3px 3px var(--negro);
+}
+
+.interaccion-selvatica p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.btn-selva {
+  background: var(--verde-lima);
+  padding: 14px 32px;
+  color: white;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+  display: inline-block;
+}
+
+.btn-selva:hover {
+  background: var(--amarillo);
+  color: var(--negro);
+  transform: scale(1.08);
+}
+
+.vibrar {
+  animation: vibrar 0.25s infinite alternate;
+}
+
+@keyframes vibrar {
+  0% { transform: rotate(-1deg); }
+  100% { transform: rotate(1deg); }
+}
+
+.suscripcion {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.suscripcion input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+/* ===========================================================
+   FOOTER
+=========================================================== */
+.footer {
+  background: var(--verde-oscuro);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--blanco);
+}

@@ -1,0 +1,158 @@
+/* === PALETA BASE === */
+:root {
+  --verde-oscuro: #114018;
+  --verde-claro: #07A607;
+  --verde-lima: #7DA624;
+  --amarillo: #EFC62C;
+  --naranja: #FD8C00;
+  --rojo: #F27457;
+  --negro: #0C0C0B;
+  --blanco: #ffffff;
+}
+
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-lima), var(--amarillo));
+  color: var(--negro);
+  overflow-x: hidden;
+}
+
+/* =======================================
+   HOJAS ANIMADAS (FONDO DINÁMICO)
+======================================= */
+.hojas {
+  position: fixed;
+  inset: 0;
+  background-image: url("img/hojas.png");
+  background-size: cover;
+  opacity: 0.18;
+  animation: moverHojas 18s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes moverHojas {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-30px); }
+}
+
+/* =======================================
+   HEADER
+======================================= */
+.header {
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(17, 64, 24, 0.85);
+  backdrop-filter: blur(3px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 60px;
+}
+
+.logo h1 {
+  color: var(--amarillo);
+  font-size: 2rem;
+  text-shadow: 2px 2px 0 var(--verde-oscuro);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar a {
+  color: var(--blanco);
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar .active {
+  color: var(--amarillo);
+}
+
+/* =======================================
+   SECCIÓN INFO
+======================================= */
+.info {
+  padding: 4rem 8%;
+  text-align: center;
+}
+
+.titulo-selva {
+  font-size: 2.8rem;
+  color: var(--amarillo);
+  text-shadow: 2px 2px 0 var(--negro);
+  margin-bottom: 2.5rem;
+}
+
+.info-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+}
+
+/* === CARDS === */
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+  border: 3px solid var(--verde-oscuro);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 16px 25px rgba(0,0,0,0.35);
+}
+
+.icono-info {
+  width: 85px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  color: var(--verde-oscuro);
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.card p, .card li {
+  color: var(--negro);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+/* =======================================
+   FOOTER
+======================================= */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  font-size: 1rem;
+  margin-top: 3rem;
+}
